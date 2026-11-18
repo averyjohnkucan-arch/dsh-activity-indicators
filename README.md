@@ -1,6 +1,8 @@
 # DSH Activity Indicators
 
-See which conversation is processing its prompt or producing output, even while another chat is open. A separate UI plugin for **DeepSeek Harness 0.2.1-rc.2**, covering sidebar chats, subagents, nested subagent dropdowns and their parent chat indicators.
+**RC4 installation trial.** Start DeepSeek Harness with `npx @deepseek-ai/dsh@0.2.2-rc.4 web` (Node.js 24.9 or newer). In **Plugins → Add plugin**, paste the full path to this RC4 trial’s `.tgz` file and enable the plugin.
+
+See which conversation is processing its prompt or producing output, even while another chat is open. A separate UI plugin for **DeepSeek Harness 0.2.2-rc.4**, covering sidebar chats, subagents, nested subagent dropdowns and their parent chat indicators.
 
 | State | Indicator |
 | --- | --- |
@@ -19,7 +21,7 @@ In **Plugins → Add plugin**, enter:
 https://github.com/averyjohnkucan-arch/dsh-activity-indicators
 ```
 
-Enable the bundle, restart DSH and reload the browser page. Use Node 22.19 or newer. No build step is needed for a GitHub installation: `client.js` is committed.
+Enable the bundle, restart DSH and reload the browser page. Use Node 24.9 or newer. No build step is needed for a GitHub installation: `client.js` is committed.
 
 For local installation, add the packaged `.tgz` through the same installer or run:
 
@@ -37,7 +39,7 @@ The optional [DSH Model Scheduler](https://github.com/averyjohnkucan-arch/dsh-mo
 
 This plugin takes presentation priority over the scheduler's older blue working indicators. It does not alter model scheduling, inference settings, prompts or chat history. Host lifecycle events track phases for all agents without opening each chat. The browser uses one authenticated read-only poll every 250 ms while visible; failed polls clear phase styling. Enable/restart during an existing call can leave it neutral until the next observed output chunk.
 
-DSH 0.2.1-rc.2 has no individual subagent indicator slot. The plugin uses supported slot priority to substitute a local copy of its MIT-licensed subagent views, preserving navigation, keyboard handling, metrics, locale and expansion. Sidebar indicators use scoped styles through the row-action slot. See `THIRD_PARTY_LICENSES.md`. No DSH or provider files are patched. Other DSH versions need compatibility testing.
+DSH 0.2.2-rc.4 has no individual subagent indicator slot. The plugin uses supported slot priority to substitute a local copy of its MIT-licensed subagent views, preserving navigation, keyboard handling, metrics, locale and expansion. Sidebar indicators use scoped styles through the row-action slot. See `THIRD_PARTY_LICENSES.md`. No DSH or provider files are patched. Other DSH versions need compatibility testing.
 
 ## Development
 

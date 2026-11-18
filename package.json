@@ -1,6 +1,6 @@
 {
   "name": "dsh-activity-indicators",
-  "version": "0.1.1",
+  "version": "0.1.2-rc4.1",
   "description": "Grey prefill and blue output spinners for DSH chats and subagents.",
   "type": "module",
   "license": "MIT",
@@ -23,8 +23,8 @@
     "COMPATIBILITY.md"
   ],
   "engines": {
-    "node": ">=22.19",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "node": ">=24.9.0",
+    "dsh": "0.2.2-rc.4"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.1.0"
