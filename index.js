@@ -19,7 +19,7 @@ export function apply(ctx) {
   ctx.on('session/event', (session, event) => {
     if (event.type === 'turn/end') activity.clear(session.id);
   }, {global: true});
-  ctx.on('webserver/index-inject', table => table.push({kind:'global', name:'__DSH_ACTIVITY_INDICATORS__', value:{path, token}}));
+  ctx.on('webserver/index-inject', (table, peer) => { if (peer && peer.principal?.kind !== 'owner') return; table.push({kind:'global', name:'__DSH_ACTIVITY_INDICATORS__', value:{path, token}}); });
   ctx.effect(() => ctx.webServer.register({kind:'exact', path,
     handler: activityHandler(token, () => ctx.webServer.getOrigin(), () => activity.snapshot(scheduler?.activityStatus?.()))
   }));

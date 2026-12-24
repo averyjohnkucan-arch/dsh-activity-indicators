@@ -24,10 +24,10 @@
   ],
   "engines": {
     "node": ">=22.19",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": "*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0"
+    "@deepseek-ai/cordis": "*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "~4.1.0",
