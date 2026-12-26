@@ -113,7 +113,7 @@ function installGenerationIndicators(ctx) {
     }
     if (phase === 'pending') {
       return (
-        `${target}{color:var(--dsw-alias-status-warning,#e5a00d)!important;animation:dsh-activity-pulse 1.8s ease-in-out infinite!important}` +
+        `${target}{color:var(--dsw-alias-label-quaternary,var(--dsw-alias-label-tertiary))!important;animation:dsh-activity-pulse 1.8s ease-in-out infinite!important}` +
         spin('2.4s') +
         `${svg} circle{animation:none!important;stroke:currentColor!important}` +
         `${svg} circle:first-child{opacity:.28}` +

@@ -90,8 +90,9 @@ test('built client registers DSH 0.4.0 row.action slot (order 1100), renders 3 p
     await act(async () => { await fn(); });
   }
 
-  // 1. Pending rolled up from nested grandchild -> amber pulse
-  assert.match(style(), /var\(--dsw-alias-status-warning,#e5a00d\)/);
+  // 1. Pending rolled up from nested grandchild -> muted grey slow pulse (no yellow)
+  assert.match(style(), /var\(--dsw-alias-label-quaternary,var\(--dsw-alias-label-tertiary\)\)/);
+  assert.doesNotMatch(style(), /#e5a00d|status-warning/);
   assert.match(style(), /dsh-activity-pulse/);
   assert.match(style(), /prefers-reduced-motion/);
   assert.deepEqual(label(), ['Pending / queued']);
@@ -114,7 +115,7 @@ test('built client registers DSH 0.4.0 row.action slot (order 1100), renders 3 p
   next = {pendingSessionIds: ['fork'], prefillingSessionIds: [], generatingSessionIds: ['fork']};
   await poll();
   assert.doesNotMatch(style(), /#579bff/);
-  assert.doesNotMatch(style(), /#e5a00d/);
+  assert.doesNotMatch(style(), /#e5a00d|status-warning/);
   assert.deepEqual(label(), []);
 
   // 5. Failed poll clears phase styling to neutral

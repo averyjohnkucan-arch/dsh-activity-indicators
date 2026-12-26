@@ -4,7 +4,7 @@ See which conversation is queued/pending, prefilling its prompt, or actively gen
 
 | Phase | Indicator | Meaning |
 | --- | --- | --- |
-| **Pending** | Amber slow pulse/ring (`var(--dsw-alias-status-warning, #e5a00d)`) | Queued for GPU/scheduler admission, turn starting, or executing tools between model calls |
+| **Pending** | Muted grey slow pulse/ring (`var(--dsw-alias-label-quaternary, var(--dsw-alias-label-tertiary))`) | Queued for GPU/scheduler admission, turn starting, or executing tools between model calls |
 | **Prefill** | Tertiary grey fast spinner (`var(--dsw-alias-label-tertiary)`) | Admitted model call waiting for the first output token |
 | **Generating** | Blue fast spinner (`var(--dsw-alias-status-info, #579bff)`) | Streaming text, reasoning, or tool-call output deltas |
 | **Idle / settled** | Native DSH status | Finished, cancelled, awaiting approval, or idle |
@@ -27,12 +27,12 @@ For local installation, add the packaged `.tgz` through the same installer or ru
 dsh plugin --profile web add link:/absolute/path/dsh-activity-indicators
 ```
 
-Open two chats and submit work in both. With DSH Model Scheduler installed, the queued chat shows amber **pending**; the admitted chat becomes fast grey **prefill** before its first token, then fast blue **generating** while streaming output, and returns to amber **pending** during tool execution between calls. Stop a request and verify its indicator clears. Disable this plugin to restore the native DSH indicators.
+Open two chats and submit work in both. With DSH Model Scheduler installed, the queued chat shows muted grey pulsing **pending**; the admitted chat becomes fast steady grey **prefill** before its first token, then fast blue **generating** while streaming output, and returns to muted grey **pending** during tool execution between calls. Stop a request and verify its indicator clears. Disable this plugin to restore the native DSH indicators.
 
 ## Architecture and compatibility
 
 - **Official DSH 0.4.0-alpha.1 slot integration**: Registers in `sidebar.workspaces.session.row.action` with `order: 1100` so it layers cleanly after `dsh-model-scheduler` (`order: 1000`). No copied upstream JSX or brittle CSS-module hashes.
-- **DSH-native styling**: Targets `[data-state="ongoing"]` (DSH 0.4.0 `StateDot` CSS spinner) and `svg[data-state="ongoing"]` using semantic tokens (`--dsw-alias-status-warning`, `--dsw-alias-label-tertiary`, `--dsw-alias-status-info`).
+- **DSH-native styling**: Targets `[data-state="ongoing"]` (DSH 0.4.0 `StateDot` CSS spinner) and `svg[data-state="ongoing"]` using semantic neutral/blue tokens (`--dsw-alias-label-quaternary`, `--dsw-alias-label-tertiary`, `--dsw-alias-status-info`).
 - **Host lifecycle tracking**: Subscribes to `agent/status`, `agent/assistant-stream`, `agent/disposed`, and `session/event` (`turn/start`, `turn/end`) with optional `modelScheduler` injection. No prompts, tokens, or history are stored.
 - **Authenticated read-only polling**: The browser polls once every 250 ms while visible using a per-instance bearer token; failed polls or hidden tabs clear phase styling.
 
