@@ -1,7 +1,7 @@
 {
   "name": "dsh-activity-indicators",
-  "version": "0.1.1",
-  "description": "Grey prefill and blue output spinners for DSH chats and subagents.",
+  "version": "0.2.0",
+  "description": "Three-phase pending, prefill, and generating activity indicators for DSH sessions.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -19,7 +19,6 @@
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
-    "THIRD_PARTY_LICENSES.md",
     "COMPATIBILITY.md"
   ],
   "engines": {
@@ -47,8 +46,7 @@
       "platform": "web",
       "immediately": true,
       "inject": [
-        "@deepseek-ai/dsh-client-ui-workspace",
-        "@deepseek-ai/dsh-client-ui-subagent"
+        "@deepseek-ai/dsh-client-ui-workspace"
       ]
     }
   }

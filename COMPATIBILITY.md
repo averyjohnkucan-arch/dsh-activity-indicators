@@ -1,9 +1,8 @@
-# DSH compatibility — 0.1.1
+# DSH compatibility — 0.2.0
 
-Reviewed on November 14, 2026 against DSH **0.2.2-rc.1**, Cordis **4.1.0** and Schemastery **3.19.0**. Dependency declarations and lockfiles target the current host instead of pulling in the older DSH/Cordis API generation.
+Reviewed against DSH **0.4.0-alpha.1** and Cordis **4.2** (`engines.dsh: "*"`, `peerDependencies: { "@deepseek-ai/cordis": "*" }`).
 
-Updated host constraints and added CI build/check/test coverage on Node 24. Existing client decoration, subagent hierarchy and scoped lifecycle tests pass with the declared React test version.
-
-DSH 0.2.2 declares Node 24.9 or newer. Compatibility checks cover the existing Node 22.22 installation as well as an isolated Node 24 runtime; the user’s system runtime was not changed. CI uses Node 24. Model servers, CUDA kernels and optional large model downloads are outside this source/API compatibility check; request serialization and scheduler tests use controlled local fixtures where appropriate.
-
-The GitHub update does not replace an already-installed plugin automatically. Update the plugin through DSH to use this release, preserving its saved settings and model profiles.
+- Removed the legacy `0.2.1-rc.2` copied `SubagentHeaderLineage` JSX and hardcoded `ZKlsPq_*` CSS-module hashes.
+- Uses only official DSH `0.4.0-alpha.1` UI slot `sidebar.workspaces.session.row.action` (`order: 1100`, layered cleanly after `dsh-model-scheduler`) and semantic `--dsw-alias-*` CSS tokens.
+- Supports both DSH `0.4.0-alpha.1` CSS-driven `StateDot` (`[data-state="ongoing"]`) and SVG-based `svg[data-state="ongoing"]` indicators.
+- Tracks three distinct phases (`pending`, `prefill`, `generating`) across `agent/status`, `session/event` (`turn/start`, `turn/end`), `agent/assistant-stream`, `agent/disposed`, and optional `modelScheduler` admission.
