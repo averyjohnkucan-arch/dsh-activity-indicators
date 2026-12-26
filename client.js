@@ -90,12 +90,16 @@ function installGenerationIndicators(ctx) {
 
   function phaseCSS(base, phase) {
     const target = `${base} [data-state="ongoing"],${base} svg[data-state="ongoing"]`;
-    const rotor = `${base} [data-state="ongoing"]>span:last-child,${base} svg[data-state="ongoing"]>g`;
+    const htmlRotor = `${base} [data-state="ongoing"]>span:last-child`;
+    const svgRotor = `${base} svg[data-state="ongoing"]>g`;
     const svg = `${base} svg[data-state="ongoing"]`;
+    const spin = (dur) =>
+      `${htmlRotor}{animation:dsh-activity-spin ${dur} linear infinite!important;transform-origin:50% 50%!important;transform-box:border-box}` +
+      `${svgRotor}{animation:dsh-activity-spin ${dur} linear infinite!important;transform-origin:12px 12px;transform-box:view-box}`;
     if (phase === 'generating') {
       return (
         `${target}{color:var(--dsw-alias-status-info,#579bff)!important;animation:none!important}` +
-        `${rotor}{animation:dsh-activity-spin .65s linear infinite!important;transform-origin:12px 12px;transform-box:view-box}` +
+        spin('.65s') +
         `${svg} circle{animation:none!important;stroke:currentColor!important}` +
         `${svg} circle:first-child{opacity:.22}` +
         `${svg} circle:last-child{opacity:1;stroke-dasharray:20 40;stroke-dashoffset:0}`
@@ -104,7 +108,7 @@ function installGenerationIndicators(ctx) {
     if (phase === 'prefill') {
       return (
         `${target}{color:var(--dsw-alias-label-tertiary)!important;animation:none!important}` +
-        `${rotor}{animation:dsh-activity-spin .65s linear infinite!important;transform-origin:12px 12px;transform-box:view-box}` +
+        spin('.65s') +
         `${svg} circle{animation:none!important;stroke:currentColor!important}` +
         `${svg} circle:first-child{opacity:.22}` +
         `${svg} circle:last-child{opacity:1;stroke-dasharray:20 40;stroke-dashoffset:0}`
@@ -113,7 +117,7 @@ function installGenerationIndicators(ctx) {
     if (phase === 'pending') {
       return (
         `${target}{color:var(--dsw-alias-status-warning,#e5a00d)!important;animation:dsh-activity-pulse 1.8s ease-in-out infinite!important}` +
-        `${rotor}{animation:dsh-activity-spin 2.4s linear infinite!important;transform-origin:12px 12px;transform-box:view-box}` +
+        spin('2.4s') +
         `${svg} circle{animation:none!important;stroke:currentColor!important}` +
         `${svg} circle:first-child{opacity:.28}` +
         `${svg} circle:last-child{opacity:.9;stroke-dasharray:14 46;stroke-dashoffset:0}`
@@ -121,7 +125,7 @@ function installGenerationIndicators(ctx) {
     }
     return (
       `${target}{color:var(--dsw-alias-label-tertiary)!important;animation:none!important}` +
-      `${rotor}{animation:dsh-activity-spin 1.5s linear infinite!important;transform-origin:12px 12px}` +
+      spin('1.5s') +
       `${svg} circle{animation:none!important;stroke:currentColor!important}`
     );
   }

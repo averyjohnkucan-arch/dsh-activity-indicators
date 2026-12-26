@@ -1,6 +1,6 @@
 {
   "name": "dsh-activity-indicators",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Three-phase pending, prefill, and generating activity indicators for DSH sessions.",
   "type": "module",
   "license": "MIT",
